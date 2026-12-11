@@ -53,6 +53,8 @@ jobs:
         run: |
           bun install --frozen-lockfile
           echo "$GITHUB_WORKSPACE/node_modules/.bin" >> "$GITHUB_PATH"
+      - name: Check the trimmed Basecoat CSS is current
+        run: bun run css:basecoat:check
       - name: Cache Restore
         id: cache-restore
         uses: actions/cache/restore@v6
