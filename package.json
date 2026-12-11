@@ -9,10 +9,10 @@
     "build": "hugo --gc --minify"
   },
   "devDependencies": {
-    "@tailwindcss/cli": "^4.3.3",
-    "tailwindcss": "^4.3.3"
+    "@tailwindcss/cli": "^4.3.5",
+    "tailwindcss": "^4.3.5"
   },
   "dependencies": {
-    "basecoat-css": "^1.0.2"
+    "basecoat-css": "^1.4.5"
   }
 }
