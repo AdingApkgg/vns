@@ -16,8 +16,9 @@
 @import "tailwindcss/theme.css" layer(theme);
 @import "tailwindcss/utilities.css" layer(utilities);
 
-/* shadcn-style components, no framework required */
-@import "basecoat-css";
+/* Basecoat components, shadcn-style. basecoat-slim.css keeps only the components this
+   site uses; regenerate it with `bun run css:basecoat` after a Basecoat upgrade. */
+@import "./basecoat-slim.css";
 
 /* Tailwind scans the classes Hugo emits (hugo.toml -> [build.buildStats]). */
 @source "hugo_stats.json";

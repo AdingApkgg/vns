@@ -29,8 +29,8 @@
   </figure>
   {{ end }}
 
-  {{ if .Params.description }}
-  <div class="post-summary">{{ .Params.description | markdownify }}</div>
+  {{ if .Description }}
+  <div class="post-summary">{{ .Description | markdownify }}</div>
   {{ end }}
 
   {{ with .Params.years }}

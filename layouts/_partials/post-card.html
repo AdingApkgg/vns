@@ -15,8 +15,8 @@
   <div>
     <h2 class="text-[1.1em] m-0 mb-[0.4rem] border-b-0 leading-[1.4]"><a class="text-[var(--text-color)] no-underline hover:text-[var(--link-color)] hover:no-underline hover:opacity-100" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a><sup class="busuanzi_value_page_pv" data-bsz-href="{{ .Permalink }}"></sup></h2>
     {{ partial "post-meta.html" . }}
-    {{ if .Params.description }}
-    <div class="text-[0.88em] text-[var(--text-color)] leading-[1.65] my-[0.4rem] opacity-[0.82]">{{ .Params.description | markdownify }}</div>
+    {{ if .Description }}
+    <div class="text-[0.88em] text-[var(--text-color)] leading-[1.65] my-[0.4rem] opacity-[0.82]">{{ .Description | markdownify }}</div>
     {{ else }}
     <div class="text-[0.88em] text-[var(--text-color)] leading-[1.65] my-[0.4rem] opacity-[0.82]">{{ .Summary | replaceRE `(?s)<figure[^>]*>.*?</figure>` "" | replaceRE `<img[^>]*>` "" | replaceRE `<p>\s*</p>` "" | safeHTML }}</div>
     {{ end }}

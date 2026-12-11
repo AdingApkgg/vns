@@ -24,15 +24,15 @@ jobs:
   build:
     runs-on: ubuntu-latest
     env:
-      DART_SASS_VERSION: 1.104.1
-      HUGO_VERSION: 0.166.0
-      PAGEFIND_VERSION: 1.5.2
+      DART_SASS_VERSION: 1.109.0
+      HUGO_VERSION: 0.172.0
+      PAGEFIND_VERSION: 1.6.0
       HUGO_ENVIRONMENT: production
       TZ: America/Los_Angeles
     steps:
       - name: Install Hugo CLI
         run: |
-          wget -O ${{ runner.temp }}/hugo.deb https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_extended_${HUGO_VERSION}_linux-amd64.deb
+          wget -O ${{ runner.temp }}/hugo.deb https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_${HUGO_VERSION}_linux-amd64.deb
           sudo dpkg -i ${{ runner.temp }}/hugo.deb
       - name: Install Dart Sass
         run: |
@@ -53,6 +53,8 @@ jobs:
         run: |
           bun install --frozen-lockfile
           echo "$GITHUB_WORKSPACE/node_modules/.bin" >> "$GITHUB_PATH"
+      - name: Check the trimmed Basecoat CSS is current
+        run: bun run css:basecoat:check
       - name: Cache Restore
         id: cache-restore
         uses: actions/cache/restore@v6

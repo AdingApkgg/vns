@@ -6,13 +6,15 @@
   "license": "MIT",
   "scripts": {
     "dev": "hugo server",
-    "build": "hugo --gc --minify"
+    "build": "hugo --gc --minify",
+    "css:basecoat": "bun scripts/basecoat-slice.mjs",
+    "css:basecoat:check": "bun scripts/basecoat-slice.mjs --check"
   },
   "devDependencies": {
-    "@tailwindcss/cli": "^4.3.3",
-    "tailwindcss": "^4.3.3"
+    "@tailwindcss/cli": "^4.3.5",
+    "tailwindcss": "^4.3.5"
   },
   "dependencies": {
-    "basecoat-css": "^1.0.2"
+    "basecoat-css": "^1.4.5"
   }
 }
